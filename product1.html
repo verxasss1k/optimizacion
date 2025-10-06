@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TurboBoost - Optimiza tu PC</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://www.paypal.com/sdk/js?client-id=AYZTc6ioXoAmiAFQrWaLDfD4SUuKfnbN0mrewrInZPd0TlcpyYakxY5mqV8wadPqxnfxvWpISzXN0rhO&currency=EUR"></script>
+<style>
+body {
+  background:#0b0b0b;
+  color:#fff;
+  font-family:'Orbitron',sans-serif;
+  margin:0;
+  padding:20px;
+}
+.card{
+  background:#111;
+  border:2px solid #00ffff;
+  border-radius:14px;
+  padding:20px;
+  max-width:800px;
+  margin:0 auto;
+  text-align:center;
+}
+.card img{
+  width:300px;
+  height:200px;
+  object-fit:cover;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+h1{color:#00ffff;text-shadow:0 0 10px #0ff;}
+.price{font-size:1.6em;color:#ff00ff;text-shadow:0 0 10px #ff00ff;margin-top:6px;}
+.desc{color:#0ff;margin-top:12px;margin-bottom:20px;}
+#buyBtn{
+  padding:15px 40px;
+  font-size:1.4em;
+  border-radius:40px;
+  border:2px solid #00ffff;
+  background:transparent;
+  color:#0ff;
+  cursor:pointer;
+  text-shadow:0 0 10px #0ff;
+  transition:transform .2s,box-shadow .2s;
+}
+#buyBtn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 30px #0ff,0 0 60px #ff00ff;
+}
+.back{margin-top:20px;}
+.back a{color:#0ff;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="card">
+  <img src="images/product1.jpg" alt="TurboBoost">
+  <h1>TurboBoost</h1>
+  <p class="price">€6.99</p>
+  <p class="desc">Acelera el inicio del sistema y optimiza procesos en segundo plano para hacer tu PC más rápido.</p>
+
+  <!-- Botón Comprar Neon -->
+  <button id="buyBtn">Comprar</button>
+  <div id="paypal-button-container"></div>
+
+  <div class="back"><a href="catalogo.html">&larr; Volver al catálogo</a></div>
+</div>
+
+<script>
+document.getElementById('buyBtn').addEventListener('click', function(){
+  // Render del botón PayPal
+  paypal.Buttons({
+    createOrder: function(data, actions){
+      return actions.order.create({
+        purchase_units:[{
+          amount:{value:'6.99'},
+          description:'TurboBoost'
+        }]
+      });
+    },
+    onApprove: function(data, actions){
+      return actions.order.capture().then(function(details){
+        alert('Pago completado. Gracias!');
+        window.location.href='gracias.html';
+      });
+    }
+  }).render('#paypal-button-container');
+
+  // Ocultar el botón después de hacer click para no duplicar
+  this.style.display='none';
+});
+</script>
+</body>
+</html>
